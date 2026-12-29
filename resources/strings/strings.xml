@@ -1,0 +1,22 @@
+<strings>
+    <string id="AppName">Löyly</string>
+    <string id="fit_temperature_label">Watch Temperature</string>
+    <string id="fit_temperature_unit">°C</string>
+    <string id="fit_respiration_label">Breathing Rate</string>
+    <string id="fit_respiration_unit">brpm</string>
+    <string id="fit_phase_label">Phase (1=Sauna, 0=Break)</string>
+    <string id="fit_phase_unit">1/0</string>
+    <string id="fit_lap_phase_label">Lap Phase (1=Sauna, 0=Break)</string>
+    <string id="fit_lap_avg_temp_label">Lap Avg Watch Temperature</string>
+    <string id="fit_entries_label">Sauna Entries</string>
+    <string id="fit_sauna_time_label">Sauna Time</string>
+    <string id="fit_break_time_label">Break Time</string>
+    <string id="fit_seconds_unit">s</string>
+    <string id="fit_max_temp_label">Max Watch Temperature</string>
+    <string id="fit_avg_hr_sauna_label">Avg HR in Sauna</string>
+    <string id="fit_max_hr_sauna_label">Max HR in Sauna</string>
+    <string id="fit_bpm_unit">bpm</string>
+    <string id="fit_avg_brpm_sauna_label">Avg Breathing in Sauna</string>
+    <string id="fit_peak_after_label">Peak HR After Sauna</string>
+    <string id="fit_hr_drop_label">HR Drop After Sauna (5 min)</string>
+</strings>

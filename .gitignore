@@ -1,0 +1,6 @@
+bin/
+*.prg
+*.iq
+*.prg.debug.xml
+*-fit_contributions.json
+store/beta-app-id.txt

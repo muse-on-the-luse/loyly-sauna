@@ -1,0 +1,16 @@
+<fitContributions>
+    <fitField id="0" displayInChart="true" sortOrder="0" precision="1" chartTitle="@Strings.fit_temperature_label" fillColor="#FF7700" dataLabel="@Strings.fit_temperature_label" unitLabel="@Strings.fit_temperature_unit"/>
+    <fitField id="1" displayInChart="true" sortOrder="1" precision="0" chartTitle="@Strings.fit_respiration_label" fillColor="#33CC66" dataLabel="@Strings.fit_respiration_label" unitLabel="@Strings.fit_respiration_unit"/>
+    <fitField id="2" displayInChart="true" sortOrder="2" precision="0" chartTitle="@Strings.fit_phase_label" fillColor="#FFAA00" dataLabel="@Strings.fit_phase_label" unitLabel="@Strings.fit_phase_unit"/>
+    <fitField id="10" displayInActivityLaps="true" sortOrder="3" precision="0" dataLabel="@Strings.fit_lap_phase_label" unitLabel="@Strings.fit_phase_unit"/>
+    <fitField id="11" displayInActivityLaps="true" sortOrder="4" precision="1" dataLabel="@Strings.fit_lap_avg_temp_label" unitLabel="@Strings.fit_temperature_unit"/>
+    <fitField id="20" displayInActivitySummary="true" sortOrder="5" precision="0" dataLabel="@Strings.fit_entries_label" unitLabel="@Strings.fit_phase_unit"/>
+    <fitField id="21" displayInActivitySummary="true" sortOrder="6" precision="0" dataLabel="@Strings.fit_sauna_time_label" unitLabel="@Strings.fit_seconds_unit"/>
+    <fitField id="22" displayInActivitySummary="true" sortOrder="7" precision="0" dataLabel="@Strings.fit_break_time_label" unitLabel="@Strings.fit_seconds_unit"/>
+    <fitField id="23" displayInActivitySummary="true" sortOrder="8" precision="1" dataLabel="@Strings.fit_max_temp_label" unitLabel="@Strings.fit_temperature_unit"/>
+    <fitField id="24" displayInActivitySummary="true" sortOrder="9" precision="0" dataLabel="@Strings.fit_avg_hr_sauna_label" unitLabel="@Strings.fit_bpm_unit"/>
+    <fitField id="25" displayInActivitySummary="true" sortOrder="10" precision="0" dataLabel="@Strings.fit_max_hr_sauna_label" unitLabel="@Strings.fit_bpm_unit"/>
+    <fitField id="26" displayInActivitySummary="true" sortOrder="11" precision="1" dataLabel="@Strings.fit_avg_brpm_sauna_label" unitLabel="@Strings.fit_respiration_unit"/>
+    <fitField id="27" displayInActivitySummary="true" sortOrder="12" precision="0" dataLabel="@Strings.fit_peak_after_label" unitLabel="@Strings.fit_bpm_unit"/>
+    <fitField id="28" displayInActivitySummary="true" sortOrder="13" precision="0" dataLabel="@Strings.fit_hr_drop_label" unitLabel="@Strings.fit_bpm_unit"/>
+</fitContributions>
