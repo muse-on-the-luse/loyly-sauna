@@ -469,10 +469,11 @@ class SaunaView extends WatchUi.View {
         if (!m.started) {
             dc.drawText(w / 2, h * 32 / 100, Graphics.FONT_SMALL, "START to begin",
                         Graphics.TEXT_JUSTIFY_CENTER);
-            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 44 / 100, Graphics.FONT_TINY,
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 43 / 100, Graphics.FONT_TINY,
                         "opens with a break", Graphics.TEXT_JUSTIFY_CENTER);
-            dc.drawText(w / 2, h * 44 / 100 + dc.getFontHeight(Graphics.FONT_TINY) + 4,
+            dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 43 / 100 + dc.getFontHeight(Graphics.FONT_TINY) + 6,
                         Graphics.FONT_TINY, "LAP = in / out",
                         Graphics.TEXT_JUSTIFY_CENTER);
         } else {
