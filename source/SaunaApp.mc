@@ -175,6 +175,10 @@ class SaunaModel {
     }
 
     function tick() {
+        try { tickInner(); } catch (e) { System.println("tick: " + e.getErrorMessage()); }
+    }
+
+    function tickInner() {
         readSensors();
         if (!running) { return; }
         tickCount += 1;
@@ -652,6 +656,13 @@ class SaunaDelegate extends WatchUi.BehaviorDelegate {
 
     // START button
     function onSelect() {
+        try { return onSelectInner(); } catch (e) {
+            System.println("onSelect: " + e.getErrorMessage());
+            return true;
+        }
+    }
+
+    function onSelectInner() {
         var m = gModel;
         if (!m.started) {
             m.startVisit();
