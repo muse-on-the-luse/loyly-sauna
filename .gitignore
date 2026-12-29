@@ -4,3 +4,4 @@ bin/
 *.prg.debug.xml
 *-fit_contributions.json
 store/beta-app-id.txt
+store/production-app-id.txt
