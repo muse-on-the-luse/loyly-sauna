@@ -138,14 +138,14 @@ class SaunaModel {
             entries += 1;
             // a break that ended early still yields a drop measurement
             finishDrop();
-            vibrate(100, 300);
+            vibrate(100, 350);
         } else {
             phase = PHASE_BREAK;
             breaks += 1;
             sinceExitS = 0;
             peakAfter = (hr != null) ? hr : 0;
             hrAtWindowEnd = null;
-            vibrate(60, 150);
+            vibrate(80, 250);
         }
         segmentS = 0;
         segTempSum = 0.0; segTempCount = 0; segHrStart = hr; segHrMax = 0;
@@ -453,39 +453,42 @@ class SaunaView extends WatchUi.View {
         var label = !m.started ? "SAUNA"
             : (inSauna ? "SAUNA " + m.entries.format("%d")
                        : "BREAK " + m.breaks.format("%d"));
-        var iconS = h * 4 / 100;
+        var iconS = h * 3 / 100;
         if (!m.started || inSauna) {
-            iconFlame(dc, w * 27 / 100, bandH / 2, iconS, Graphics.COLOR_RED);
-            iconFlame(dc, w * 73 / 100, bandH / 2, iconS, Graphics.COLOR_RED);
+            iconFlame(dc, w * 16 / 100, bandH / 2, iconS, Graphics.COLOR_RED);
+            iconFlame(dc, w * 84 / 100, bandH / 2, iconS, Graphics.COLOR_RED);
         } else {
-            iconSnow(dc, w * 27 / 100, bandH / 2, iconS, Graphics.COLOR_WHITE);
-            iconSnow(dc, w * 73 / 100, bandH / 2, iconS, Graphics.COLOR_WHITE);
+            iconSnow(dc, w * 16 / 100, bandH / 2, iconS, Graphics.COLOR_WHITE);
+            iconSnow(dc, w * 84 / 100, bandH / 2, iconS, Graphics.COLOR_WHITE);
         }
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 6 / 100, Graphics.FONT_MEDIUM, label,
-                    Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2, bandH / 2 - dc.getFontHeight(Graphics.FONT_SMALL) / 2,
+                    Graphics.FONT_SMALL, label, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (!m.started) {
-            dc.drawText(w / 2, h * 34 / 100, Graphics.FONT_MEDIUM, "START to begin",
+            dc.drawText(w / 2, h * 32 / 100, Graphics.FONT_SMALL, "START to begin",
                         Graphics.TEXT_JUSTIFY_CENTER);
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 46 / 100, Graphics.FONT_SMALL,
-                        "opens with a break\nLAP = in / out",
+            dc.drawText(w / 2, h * 44 / 100, Graphics.FONT_TINY,
+                        "opens with a break", Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(w / 2, h * 44 / 100 + dc.getFontHeight(Graphics.FONT_TINY) + 4,
+                        Graphics.FONT_TINY, "LAP = in / out",
                         Graphics.TEXT_JUSTIFY_CENTER);
         } else {
             // segment time, big
-            dc.drawText(w / 2, h * 24 / 100, Graphics.FONT_NUMBER_HOT,
+            dc.drawText(w / 2, h * 23 / 100, Graphics.FONT_NUMBER_MEDIUM,
                         fmtTime(m.segmentS), Graphics.TEXT_JUSTIFY_CENTER);
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 50 / 100, Graphics.FONT_SMALL,
-                        "total " + fmtTime(m.totalS) + "   sauna " + fmtTime(m.saunaTotalS),
+            dc.drawText(w / 2, h * 23 / 100 + dc.getFontHeight(Graphics.FONT_NUMBER_MEDIUM) + 2,
+                        Graphics.FONT_TINY,
+                        "total " + fmtTime(m.totalS) + "  sauna " + fmtTime(m.saunaTotalS),
                         Graphics.TEXT_JUSTIFY_CENTER);
         }
 
         // HR | BRPM | TEMP cards with icons
-        var cardY = h * 62 / 100;
-        var cardH = h * 24 / 100;
+        var cardY = h * 60 / 100;
+        var cardH = h * 27 / 100;
         var cardW = w * 28 / 100;
         var xs = [w * 20 / 100, w / 2, w * 80 / 100];
         var labs = ["HR", "BRPM", "TEMP"];
@@ -494,17 +497,18 @@ class SaunaView extends WatchUi.View {
         for (var i = 0; i < 3; i++) {
             dc.setColor(0x1A1A22, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(xs[i] - cardW / 2, cardY, cardW, cardH, 14);
-            var iy = cardY + h * 5 / 100;
-            var is = h * 3 / 100;
+            var iy = cardY + h * 4 / 100;
+            var is = h * 25 / 1000;
             if (i == 0) { iconHeart(dc, xs[i], iy, is, cols[i]); }
             else if (i == 1) { iconWind(dc, xs[i], iy, is, cols[i]); }
             else { iconThermo(dc, xs[i], iy, is, cols[i]); }
             dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xs[i], cardY + h * 10 / 100, Graphics.FONT_NUMBER_MILD,
+            var vy = iy + is + 4;
+            dc.drawText(xs[i], vy, Graphics.FONT_MEDIUM,
                         vals[i], Graphics.TEXT_JUSTIFY_CENTER);
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xs[i], cardY + cardH - h * 5 / 100, Graphics.FONT_XTINY,
-                        labs[i], Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(xs[i], vy + dc.getFontHeight(Graphics.FONT_MEDIUM) + 1,
+                        Graphics.FONT_XTINY, labs[i], Graphics.TEXT_JUSTIFY_CENTER);
         }
         if (m.tempC != null && m.tempC >= TEMP_ALARM_C) {
             dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
@@ -518,12 +522,12 @@ class SaunaView extends WatchUi.View {
         iconThermo(dc, w * 28 / 100, h * 8 / 100, h * 3 / 100, Graphics.COLOR_ORANGE);
         iconHeart(dc, w * 72 / 100, h * 8 / 100, h * 3 / 100, Graphics.COLOR_RED);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 4 / 100, Graphics.FONT_SMALL, "TEMP + HR",
+        dc.drawText(w / 2, h * 5 / 100, Graphics.FONT_TINY, "TEMP + HR",
                     Graphics.TEXT_JUSTIFY_CENTER);
         var x0 = w * 10 / 100;
         var x1 = w * 90 / 100;
         var y0 = h * 20 / 100;   // top
-        var y1 = h * 76 / 100;   // bottom
+        var y1 = h * 72 / 100;   // bottom
         var pw = x1 - x0;
         var ph = y1 - y0;
         var n = m.sCount;
@@ -548,7 +552,7 @@ class SaunaView extends WatchUi.View {
         for (var i = 0; i < n; i += step) {
             var x = x0 + pw * i / n;
             var xw = pw * step / n + 1;
-            dc.setColor(m.sPhase[i] == PHASE_SAUNA ? 0x442200 : 0x002244,
+            dc.setColor(m.sPhase[i] == PHASE_SAUNA ? 0x331A00 : 0x001133,
                         Graphics.COLOR_TRANSPARENT);
             dc.fillRectangle(x, y0, xw, ph);
         }
@@ -557,14 +561,16 @@ class SaunaView extends WatchUi.View {
         drawSeries(dc, m.sTemp, n, tLo, tHi, Graphics.COLOR_ORANGE);
         drawSeries(dc, m.sHr, n, hrLo, hrHi, Graphics.COLOR_RED);
         // legend / current values
+        var ly = y1 + 4;
+        var lh = dc.getFontHeight(Graphics.FONT_XTINY);
         dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + 4, y1 + 6, Graphics.FONT_TINY,
-                    fmtTemp(m.tempC) + "C (" + tLo.format("%.0f") + "-" +
-                    tHi.format("%.0f") + ")", Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(w / 2, ly, Graphics.FONT_XTINY,
+                    "temp " + fmtTemp(m.tempC) + "C  (" + tLo.format("%.0f") + "-" +
+                    tHi.format("%.0f") + ")", Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x1 - 4, y1 + 6, Graphics.FONT_TINY,
-                    fmtNum(m.hr) + " (" + hrLo.format("%.0f") + "-" +
-                    hrHi.format("%.0f") + ")", Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(w / 2, ly + lh + 2, Graphics.FONT_XTINY,
+                    "HR " + fmtNum(m.hr) + "  (" + hrLo.format("%.0f") + "-" +
+                    hrHi.format("%.0f") + ")", Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     function drawSeries(dc, data, n, lo, hi, color) {
@@ -591,7 +597,7 @@ class SaunaView extends WatchUi.View {
         iconFlame(dc, w * 22 / 100, h * 11 / 100, h * 4 / 100, Graphics.COLOR_ORANGE);
         iconDrop(dc, w * 78 / 100, h * 11 / 100, h * 4 / 100, Graphics.COLOR_BLUE);
         dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 6 / 100, Graphics.FONT_MEDIUM, "SAUNAS",
+        dc.drawText(w / 2, h * 7 / 100, Graphics.FONT_SMALL, "SAUNAS",
                     Graphics.TEXT_JUSTIFY_CENTER);
         var avg = (m.entries > 0) ? m.saunaTotalS / m.entries : 0;
         var avgHr = (m.saunaHrCount > 0) ? m.saunaHrSum / m.saunaHrCount : null;
@@ -602,8 +608,8 @@ class SaunaView extends WatchUi.View {
             ["total", fmtTime(m.saunaTotalS)],
             ["average", fmtTime(avg)],
             ["longest", fmtTime(m.saunaLongestS)],
-            ["HR avg / max", fmtNum(avgHr) + " / " + fmtNum(m.saunaHrMax > 0 ? m.saunaHrMax : null)],
-            ["breathing avg", (avgBrpm == null) ? "--" : avgBrpm.format("%.1f")],
+            ["HR avg/max", fmtNum(avgHr) + " / " + fmtNum(m.saunaHrMax > 0 ? m.saunaHrMax : null)],
+            ["breathing", (avgBrpm == null) ? "--" : avgBrpm.format("%.1f")],
             ["temp max", fmtTemp(m.tempMax)]
         ];
         drawRows(dc, w, h, rows);
@@ -614,7 +620,7 @@ class SaunaView extends WatchUi.View {
         iconSnow(dc, w * 22 / 100, h * 11 / 100, h * 4 / 100, Graphics.COLOR_BLUE);
         iconHeart(dc, w * 78 / 100, h * 11 / 100, h * 4 / 100, Graphics.COLOR_RED);
         dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 6 / 100, Graphics.FONT_MEDIUM, "BREAKS",
+        dc.drawText(w / 2, h * 7 / 100, Graphics.FONT_SMALL, "BREAKS",
                     Graphics.TEXT_JUSTIFY_CENTER);
         var avg = (m.breaks > 0) ? m.breakTotalS / m.breaks : 0;
         var avgDrop = (m.dropCount > 0) ? m.dropSum / m.dropCount : null;
@@ -624,7 +630,7 @@ class SaunaView extends WatchUi.View {
             ["average", fmtTime(avg)],
             ["longest", fmtTime(m.breakLongestS)],
             ["HR lowest", fmtNum(m.breakHrMin)],
-            ["peak after sauna", fmtNum(m.peakAfter > 0 ? m.peakAfter : null)],
+            ["peak after", fmtNum(m.peakAfter > 0 ? m.peakAfter : null)],
             ["HR drop 5 min", (m.lastDrop == null) ? "--" : "-" + m.lastDrop.format("%d")],
             ["drop avg", (avgDrop == null) ? "--" : "-" + avgDrop.format("%d")]
         ];
@@ -632,14 +638,15 @@ class SaunaView extends WatchUi.View {
     }
 
     function drawRows(dc, w, h, rows) {
-        var y = h * 22 / 100;
-        var dy = h * 9 / 100;
+        var fh = dc.getFontHeight(Graphics.FONT_TINY);
+        var dy = fh + h * 15 / 1000;
+        var y = h * 20 / 100;
         for (var i = 0; i < rows.size(); i++) {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w * 16 / 100, y, Graphics.FONT_SMALL, rows[i][0],
+            dc.drawText(w * 18 / 100, y, Graphics.FONT_TINY, rows[i][0],
                         Graphics.TEXT_JUSTIFY_LEFT);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w * 84 / 100, y, Graphics.FONT_SMALL, rows[i][1],
+            dc.drawText(w * 82 / 100, y, Graphics.FONT_TINY, rows[i][1],
                         Graphics.TEXT_JUSTIFY_RIGHT);
             y += dy;
         }
