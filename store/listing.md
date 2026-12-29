@@ -12,6 +12,8 @@ save to your own Garmin Connect account. No network, no accounts, no tracking.
 
 Every sauna round. Every break. Measured.
 
+Born in Höngg, Zürich, and raised in Swiss saunas from the Limmat to the Alps: Löyly (Finnish for the steam that rises off the stones) is a Swiss-made, free and open-source sauna tracker for Garmin watches. The code is public under the MIT license at github.com/muse-on-the-luse/loyly-sauna — read it, fork it, improve it.
+
 Garmin knows cardio. It doesn't know sauna. Löyly records your whole visit —
 each entry into the heat and each break between — with one button, and charts
 your watch temperature and heart rate together, live on the watch and in
@@ -67,3 +69,10 @@ Status at submission: "App pending", BETA badge, only the uploading account can
 download/test. Install via Connect IQ mobile app / Beta Apps section of the
 developer dashboard once processing finishes. Public release = new upload with
 the production manifest UUID (beta UUID is in beta-app-id.txt).
+
+## Public release (29 Dec 2026)
+
+Submitted for Garmin review as a new public app v1.1.1 (fresh production
+manifest ID in production-app-id.txt; the original ID was already claimed by
+the beta). App page: https://apps.garmin.com/apps/467adc23-1d71-48f6-9d5c-eb9c71cab182
+Status at submission: "App pending", preview only, review up to 3 days.

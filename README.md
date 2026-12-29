@@ -2,7 +2,7 @@
 
 ![Four screens: live, temp+HR chart, sauna totals, break totals](preview.png)
 
-A Connect IQ sauna tracker: every round and every break, with temperature and
+Born in Höngg, Zürich, and raised in Swiss saunas from the Limmat to the Alps — Löyly (Finnish for the steam that rises off the stones) is a Swiss-made, free and open-source Connect IQ sauna tracker: every round and every break, with temperature and
 heart rate charted together on the watch, saved to Garmin Connect as **Cardio**
 with custom temperature / breathing / phase charts. Free and open source (MIT).
 Currently in beta on the Connect IQ Store; public release after on-watch testing.
