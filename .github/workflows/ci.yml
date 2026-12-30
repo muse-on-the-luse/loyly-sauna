@@ -22,15 +22,7 @@ jobs:
       - name: Generate Xcode project
         working-directory: watchos
         run: xcodegen generate
-      - name: Build watch app (simulator, unsigned)
-        working-directory: watchos
-        run: |
-          set -o pipefail
-          xcodebuild -project Loyly.xcodeproj -scheme LoylyWatch \
-            -destination 'generic/platform=watchOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build \
-            2>&1 | tee /tmp/xcodebuild-watch.log
-      - name: Build iPhone companion (simulator, unsigned)
+      - name: Build iPhone companion + embedded watch app (simulator, unsigned)
         working-directory: watchos
         run: |
           set -o pipefail

@@ -65,7 +65,7 @@ dependencies {
     implementation("androidx.health:health-services-client:1.0.0")
     // HealthServicesManager uses ListenableFuture directly; health-services
     // only brings it in at runtime, so declare it for the compile classpath.
-    implementation("com.google.guava:listenablefuture:1.0")
+    implementation("com.google.guava:guava:32.1.2-android")
     // Saving the finished workout (ExerciseSessionRecord + HeartRateRecord)
     implementation("androidx.health.connect:connect-client:1.1.0")
     // Ongoing Activity (watch-face / recents chip while a visit runs)
