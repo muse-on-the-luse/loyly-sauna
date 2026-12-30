@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "ch.loyly.sauna"
-    compileSdk = 35
+    compileSdk = 36 // connect-client 1.1.0 requires compiling against API 36+
 
     defaultConfig {
         // NOTE: applicationId can be changed freely before the first Play

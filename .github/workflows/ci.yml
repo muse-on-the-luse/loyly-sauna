@@ -50,13 +50,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Android SDK platform 35
+      - name: Install Android SDK platform 36
         # Runner image ships the SDK; setup-android@v3 currently breaks on
         # the removed 'tools' package, so call sdkmanager directly.
         run: |
           SDKMANAGER="$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
       - name: Unit tests and debug build
         working-directory: wearos
         run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
