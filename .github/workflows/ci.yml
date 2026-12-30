@@ -33,13 +33,13 @@ jobs:
         run: >-
           xcodebuild -project Loyly.xcodeproj -scheme LoylyWatch
           -destination 'generic/platform=watchOS Simulator'
-          CODE_SIGNING_ALLOWED=NO build
+          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
       - name: Build iPhone companion (simulator, unsigned)
         working-directory: watchos
         run: >-
           xcodebuild -project Loyly.xcodeproj -scheme Loyly
           -destination 'generic/platform=iOS Simulator'
-          CODE_SIGNING_ALLOWED=NO build
+          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
 
   wearos:
     name: Wear OS tests + debug APK
