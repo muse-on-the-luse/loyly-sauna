@@ -10,19 +10,13 @@ permissions:
   contents: read
 
 jobs:
-  watchos-core:
-    name: watchOS core tests
+  watchos-build:
+    name: watchOS core tests + simulator builds
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Run LoylyCore unit tests
-        run: swift test --package-path watchos/LoylyCore
-
-  watchos-build:
-    name: watchOS + iOS simulator build
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
+        run: swift test --package-path watchos/LoylyCore 2>&1 | tee /tmp/swift-test.log
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
@@ -30,16 +24,26 @@ jobs:
         run: xcodegen generate
       - name: Build watch app (simulator, unsigned)
         working-directory: watchos
-        run: >-
-          xcodebuild -project Loyly.xcodeproj -scheme LoylyWatch
-          -destination 'generic/platform=watchOS Simulator'
-          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
+        run: |
+          set -o pipefail
+          xcodebuild -project Loyly.xcodeproj -scheme LoylyWatch \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build \
+            2>&1 | tee /tmp/xcodebuild-watch.log
       - name: Build iPhone companion (simulator, unsigned)
         working-directory: watchos
-        run: >-
-          xcodebuild -project Loyly.xcodeproj -scheme Loyly
-          -destination 'generic/platform=iOS Simulator'
-          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
+        run: |
+          set -o pipefail
+          xcodebuild -project Loyly.xcodeproj -scheme Loyly \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build \
+            2>&1 | tee /tmp/xcodebuild-ios.log
+      - name: Surface errors as annotations
+        if: failure()
+        run: |
+          grep -hE "error:|BUILD FAILED|Multiple commands produce" \
+            /tmp/swift-test.log /tmp/xcodebuild-watch.log /tmp/xcodebuild-ios.log 2>/dev/null \
+            | head -20 | while IFS= read -r line; do echo "::error::$line"; done
 
   wearos:
     name: Wear OS tests + debug APK
@@ -59,7 +63,14 @@ jobs:
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
       - name: Unit tests and debug build
         working-directory: wearos
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest assembleDebug --stacktrace 2>&1 | tee /tmp/gradle.log
+      - name: Surface errors as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |FAILURE:|What went wrong|Execution failed|Could not|Unresolved reference" /tmp/gradle.log \
+            | head -20 | while IFS= read -r line; do echo "::error::$line"; done
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
