@@ -56,7 +56,7 @@ targets:
   # The watch app itself: single-target watchOS app (watchOS 9+ style),
   # HealthKit workout session for live heart rate.
   LoylyWatch:
-    type: application.watchapp2
+    type: application
     platform: watchOS
     sources:
       - path: LoylyWatch
