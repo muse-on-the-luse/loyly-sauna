@@ -1,13 +1,42 @@
-# Löyly — Sauna Tracker for Garmin
+# Löyly — Sauna Tracker
+
+[![CI](https://github.com/muse-on-the-luse/loyly-sauna/actions/workflows/ci.yml/badge.svg)](https://github.com/muse-on-the-luse/loyly-sauna/actions/workflows/ci.yml)
 
 ![Four screens: live, temp+HR chart, sauna totals, break totals](preview.png)
 
 Born in Höngg, Zürich, and raised in Swiss saunas from the Limmat to the Alps — Löyly (Finnish for the steam that rises off the stones) is a Swiss-made, free and open-source Connect IQ sauna tracker: every round and every break, with temperature and
 heart rate charted together on the watch, saved to Garmin Connect as **Cardio**
 with custom temperature / breathing / phase charts. Free and open source (MIT).
-Currently in beta on the Connect IQ Store; public release after on-watch testing.
-Supports 62 device variants: fēnix 6 Pro–9 Pro, epix (Gen 2)/Pro, Enduro 3/4,
-Forerunner 945–970, Descent Mk2/Mk3, MARQ Gen 2/3.
+Public on the Connect IQ Store. Supports 74 device variants: fēnix 6 Pro–9 Pro,
+epix (Gen 2)/Pro, Enduro 3/4, Forerunner 165/170/255/265/570/945–970,
+Descent Mk2/Mk3, MARQ Gen 2/3. (Models without a temperature sensor show
+TEMP `--.-` and an HR-only chart.)
+
+## Also in this repo: Apple Watch and Wear OS ports
+
+The same visit logic — opens with a break, one toggle at the cabin door,
+a lap/segment per round and break, post-sauna HR peak and 5-minute drop —
+ported to two more platforms. Both are **build-only for now**: not shipped
+to the App Store or Google Play, and not yet tested on real hardware.
+Shared behaviour spec: [`shared/SPEC.md`](shared/SPEC.md).
+
+| Platform | Folder | Live HR | Live temp | Live breathing | Saved to |
+| --- | --- | --- | --- | --- | --- |
+| Garmin (Connect IQ) | repo root | yes | yes, where the watch has a sensor | yes, where supplied | Garmin Connect (Cardio) |
+| Apple Watch (watchOS) | [`watchos/`](watchos/) | yes (HealthKit) | no public API — `--.-` | no — `--` | Apple Health workout, lap per segment |
+| Wear OS | [`wearos/`](wearos/) | yes (Health Services) | only where the watch exposes a sensor to apps, else `--.-` | no — `--` | Health Connect + local JSON |
+
+Simulated screenshots (illustrations from the layouts with a sample visit,
+**not** device captures; regenerate with
+`python3 tools/make_simulated_screenshots.py`):
+
+![Löyly for Apple Watch — simulated screenshots](screenshots/watchos-preview.png)
+
+![Löyly for Wear OS — simulated screenshots](screenshots/wearos-preview.png)
+
+CI (`.github/workflows/ci.yml`) runs the watchOS core tests and simulator
+builds on macOS, the Wear OS unit tests and a debug APK build, a Garmin
+manifest sanity check, and re-renders the simulated screenshots.
 
 ## Screens (UP / DOWN to flip)
 

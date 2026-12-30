@@ -1,0 +1,9 @@
+# Xcode
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+*.xcscmblueprint
+# SwiftPM (LoylyCore)
+LoylyCore/.build/
+LoylyCore/.swiftpm/

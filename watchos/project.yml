@@ -1,0 +1,96 @@
+# XcodeGen project spec for Löyly (iOS companion + watchOS app).
+# Generate with:  brew install xcodegen && xcodegen generate
+# Then open Loyly.xcodeproj. See README.md for the manual-setup fallback
+# if XcodeGen is unavailable or its output needs adjusting.
+name: Loyly
+options:
+  bundleIdPrefix: ch.loyly
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+
+packages:
+  LoylyCore:
+    path: LoylyCore
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Set your Apple Developer team in Xcode (Signing & Capabilities) or
+    # uncomment and fill in here:
+    # DEVELOPMENT_TEAM: ABCDE12345
+
+targets:
+  # Minimal iPhone companion: explains the watch app, embeds it for
+  # installation. No HealthKit access on the phone.
+  Loyly:
+    type: application
+    platform: iOS
+    sources:
+      - path: Loyly
+        excludes:
+          - Info.plist
+    dependencies:
+      - target: LoylyWatch
+        embed: true
+    info:
+      path: Loyly/Info.plist
+      properties:
+        CFBundleDisplayName: Löyly
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreens: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.loyly.sauna
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Loyly/Info.plist
+
+  # The watch app itself: single-target watchOS app (watchOS 9+ style),
+  # HealthKit workout session for live heart rate.
+  LoylyWatch:
+    type: application.watchapp2
+    platform: watchOS
+    sources:
+      - path: LoylyWatch
+        excludes:
+          - Info.plist
+          - LoylyWatch.entitlements
+    dependencies:
+      - package: LoylyCore
+    info:
+      path: LoylyWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Löyly
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: ch.loyly.sauna
+        ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: >-
+          Löyly reads your heart rate during a sauna visit so it can show
+          live heart rate, chart it, and measure how far it drops after
+          each round. Nothing leaves your watch except the workout you
+          choose to save to Apple Health.
+        NSHealthUpdateUsageDescription: >-
+          Löyly saves your sauna visit to Apple Health as a workout, with
+          a lap for each sauna and break segment and summary values such
+          as entries, sauna time and heart-rate drop.
+    entitlements:
+      path: LoylyWatch/LoylyWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.loyly.sauna.watchkitapp
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: LoylyWatch/Info.plist
+        SKIP_INSTALL: "YES"

@@ -1,0 +1,20 @@
+# Local toolchain (Android SDK, Gradle, proxy bridge, local Maven mirror)
+.toolchain/
+local.properties
+
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material must never be committed
+*.jks
+*.keystore
+keystore.properties
+
+# IDE
+.idea/
+*.iml
